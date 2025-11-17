@@ -1,0 +1,14 @@
+/*
+Der Code nimmt DllMain als Basisadressede des Geladenen Moduls
+Der Offste + ßx3c enthält e_lfanew, Zeiger zum NT-Header
+mit + DLLMain hat man offset zum NT-Header
++ 0x78 zeigt auf Export Tabelle
+Gibt die virtuelle Adresse der Export Tabelle zurück
+Dort kann man nach Funktionsnamen suchen
+*/
+undefined4 __cdecl FUN_ReturnRVADerImportTabelleDerDll(int DllMain)
+
+{
+  return *(undefined4 *)(*(int *)(DllMain + 0x3c) + DllMain + 0x78);
+}
+
